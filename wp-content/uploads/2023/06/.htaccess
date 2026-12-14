@@ -1,0 +1,6 @@
+# Older PDF investor guides stay indexable until Search Profit decides (task R8).
+<IfModule mod_headers.c>
+	<FilesMatch "\.pdf$">
+		Header unset X-Robots-Tag
+	</FilesMatch>
+</IfModule>

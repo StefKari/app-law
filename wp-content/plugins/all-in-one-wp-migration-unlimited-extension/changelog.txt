@@ -1,0 +1,17 @@
+= 2.90 =
+* Improved security by limiting access to sensitive plugin settings to users who can export or import
+* Changed plugin scripts and styles to load only on the plugin admin pages
+* Fixed the backups folder setting allowing folders that WordPress may change or remove
+
+= 2.89 =
+* Fixed export buttons not responding on sites using legacy jQuery
+
+= 2.88 =
+* Fixed file upload imports not being recognized as manual imports
+* Improved compatibility with the export capability of All-in-One WP Migration
+
+= 2.87 =
+* Improved output escaping across the plugin's admin screens
+
+= 2.86 =
+* Added `--exclude-files` option to the WP-CLI backup command

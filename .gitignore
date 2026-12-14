@@ -1,0 +1,52 @@
+# Config and secrets (per-environment, never in git)
+wp-config.php
+wp-config-local.php
+.env
+.env.*
+*.conf
+*.cnf
+*.ini
+.htpasswd
+auth.json
+local-xdebuginfo.php
+
+# Backups and archives
+*.zip
+*.sql
+*.sql.gz
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.rar
+*.7z
+*.wpress
+*.bak
+*.backup
+*.old
+backup*/
+backups/
+wp-content/ai1wm-backups/
+wp-content/updraft/
+wp-content/backup*/
+wp-content/upgrade/
+wp-content/upgrade-temp-backup/
+
+# Cache and generated files
+wp-content/cache/
+wp-content/litespeed/
+wp-content/uploads/cache/
+wp-content/uploads/wpcf7_uploads/
+wp-content/advanced-cache.php
+wp-content/object-cache.php
+.cache/
+node_modules/
+
+# Logs and OS/editor files
+*.log
+wp-content/debug.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,7 @@
+# R8: PDF templates (lead magnets) are not indexed. The 5 older investor guides in
+# 2023/06/ are excluded until Search Profit decides (see 2023/06/.htaccess).
+<IfModule mod_headers.c>
+	<FilesMatch "\.pdf$">
+		Header set X-Robots-Tag "noindex, nofollow"
+	</FilesMatch>
+</IfModule>
