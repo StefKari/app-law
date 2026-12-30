@@ -396,6 +396,7 @@ h1, h2, .steps-title, .approach-title, .area-page h3, .home-v2 h3 { font-family:
 .steps-box li { counter-increment: s; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; display: flex; gap: 12px; }
 .steps-box li::before { content: counter(s, decimal-leading-zero); color: var(--blue-dark); font-size: 12px; font-weight: 700; padding-top: 2px; }
 .hero .btn.ghost, .home-hero .btn.ghost { border-color: var(--line); background: #fff; }
+.hero .btn.ghost:hover, .home-hero .btn.ghost:hover, .hero .btn.ghost:focus-visible, .home-hero .btn.ghost:focus-visible { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
 .hero .cta, .home-v2 .cta, .contact-band .cta, .area-page .cta { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
 .hero .cta:hover, .home-v2 .cta:hover, .contact-band .cta:hover, .area-page .cta:hover { background: var(--navy); border-color: var(--navy); }
 
