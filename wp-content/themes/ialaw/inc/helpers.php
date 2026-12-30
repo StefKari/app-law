@@ -418,14 +418,29 @@ function ialaw_form( $option_name ) {
 	if ( 'bs' !== $lang && isset( $titles[ $option_name ] ) ) {
 		$f = get_posts( array( 'post_type' => 'wpcf7_contact_form', 'title' => $titles[ $option_name ] . ' ' . strtoupper( $lang ), 'numberposts' => 1, 'lang' => '' ) );
 		if ( $f ) {
-			return do_shortcode( '[contact-form-7 id="' . $f[0]->ID . '"]' );
+			return do_shortcode( '[contact-form-7 id="' . $f[0]->ID . '"]' ) . ialaw_privacy_note();
 		}
 	}
 	$sc = ialaw_opt( $option_name );
 	if ( ! $sc ) {
 		$sc = ialaw_opt( 'forma_kontakt' );
 	}
-	return $sc ? do_shortcode( $sc ) : '';
+	return $sc ? do_shortcode( $sc ) . ialaw_privacy_note() : '';
+}
+
+/**
+ * Link to the privacy policy shown under every contact form (only once the page is published).
+ */
+function ialaw_privacy_note() {
+	$page = get_page_by_path( 'politika-privatnosti' );
+	$id   = $page ? $page->ID : 0;
+	if ( $id && function_exists( 'pll_get_post' ) ) {
+		$id = pll_get_post( $id, ialaw_lang() );
+	}
+	if ( ! $id || 'publish' !== get_post_status( $id ) ) {
+		return '';
+	}
+	return '<p class="privacy-note">' . esc_html( ialaw__( 'Kako obrađujemo vaše podatke:' ) ) . ' <a href="' . esc_url( get_permalink( $id ) ) . '">' . esc_html( ialaw__( 'Politika privatnosti' ) ) . '</a></p>';
 }
 
 /**
@@ -668,4 +683,32 @@ function ialaw_translated_page( $ba_slug ) {
 		}
 	}
 	return $page;
+}
+
+/**
+ * Published post/page/service/guide at a site path in the current language (0 if none).
+ * Used to link planned SEO subpages only once they exist.
+ */
+function ialaw_published_path_id( $path ) {
+	static $map = null;
+	$path = '/' . trim( (string) wp_parse_url( $path, PHP_URL_PATH ), '/' ) . '/';
+	if ( '//' === $path ) {
+		return 0;
+	}
+	if ( null === $map ) {
+		$map = array();
+		$ids = get_posts(
+			array(
+				'post_type'      => array( 'page', 'usluga', 'vodic', 'post' ),
+				'post_status'    => 'publish',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'lang'           => function_exists( 'ialaw_lang' ) ? ialaw_lang() : '',
+			)
+		);
+		foreach ( $ids as $pid ) {
+			$map[ (string) wp_parse_url( get_permalink( $pid ), PHP_URL_PATH ) ] = $pid;
+		}
+	}
+	return (int) ( $map[ $path ] ?? 0 );
 }

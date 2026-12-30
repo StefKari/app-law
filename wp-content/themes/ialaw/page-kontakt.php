@@ -19,7 +19,7 @@ the_post();
 		<?php endif; ?>
 	</div>
 </div>
-<main id="main" class="wrap">
+<main id="main" class="wrap page-contact">
 	<?php if ( trim( get_the_content() ) ) : ?>
 		<section class="entry"><?php the_content(); ?></section>
 	<?php endif; ?>

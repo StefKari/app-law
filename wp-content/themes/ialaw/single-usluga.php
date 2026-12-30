@@ -11,6 +11,13 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 the_post();
 
+// Area pages with the concept content use their own layout (template-parts/oblast.php).
+if ( 'oblast' === ialaw_field( 'tip_stranice', get_the_ID() ) && ialaw_field( 'o_podrska', get_the_ID() ) ) {
+	get_template_part( 'template-parts/oblast' );
+	get_footer();
+	return;
+}
+
 $id    = get_the_ID();
 $h1    = ialaw_h1( $id );
 $short = ialaw_field( 'kratki_odgovor', $id );
@@ -26,7 +33,7 @@ if ( $area_rows ) {
 	foreach ( $area_rows as $row ) {
 		$target = (int) ( $row['stranica'] ?? 0 );
 		$linked = $target && $target !== $id && 'publish' === get_post_status( $target );
-		echo '<div class="card">';
+		echo '<div class="card"' . ( ! empty( $row['sidro'] ) ? ' id="' . esc_attr( sanitize_title( $row['sidro'] ) ) . '"' : '' ) . '>';
 		echo '<h3>' . ( $linked ? '<a href="' . esc_url( get_permalink( $target ) ) . '">' . esc_html( $row['naziv'] ) . '</a>' : esc_html( $row['naziv'] ) ) . '</h3>';
 		if ( ! empty( $row['opis'] ) ) {
 			echo '<p>' . esc_html( $row['opis'] ) . '</p>';

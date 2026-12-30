@@ -275,6 +275,7 @@ add_action( 'acf/init', function () {
 			'fields'         => array(
 				ialaw_tab( $g, 'Hero' ),
 				ialaw_f( $g, 'text', 'hero_h1', 'H1', array( 'default_value' => 'Advokat za radno i privredno pravo u Bosni i Hercegovini', 'instructions' => 'Jedini H1 na stranici.' ) ),
+				ialaw_f( $g, 'text', 'hero_eyebrow', 'Nadnaslov iznad H1', array( 'instructions' => 'Mala linija iznad H1, npr. "IA Law Firm · Business law in Bosnia & Herzegovina".' ) ),
 				ialaw_f( $g, 'textarea', 'hero_lead', 'Lead tekst', array( 'rows' => 3 ) ),
 				ialaw_f( $g, 'link', 'hero_cta', 'Primarni CTA' ),
 				ialaw_f( $g, 'link', 'hero_cta2', 'Sekundarni CTA' ),
@@ -313,6 +314,42 @@ add_action( 'acf/init', function () {
 							ialaw_sub( 'image', 'logo', 'Logo', array( 'return_format' => 'id', 'preview_size' => 'thumbnail' ) ),
 							ialaw_sub( 'url', 'slika_url', 'Spoljna slika (SVG bedž, ako nema loga)' ),
 							ialaw_sub( 'url', 'url', 'URL' ),
+						),
+					)
+				),
+
+				ialaw_tab( $g, 'Priznanja i preporuke' ),
+				ialaw_f(
+					$g,
+					'repeater',
+					'priznanja',
+					'Priznanja i rangiranja (traka ispod hero-a)',
+					array(
+						'layout'       => 'table',
+						'max'          => 4,
+						'button_label' => 'Dodaj priznanje',
+						'instructions' => 'Samo priznanja koja je IA potvrdila. Ako je prazno, traka prikazuje članstva i priznanja iz taba "Zašto mi".',
+						'sub_fields'   => array(
+							ialaw_sub( 'text', 'naziv', 'Naziv (npr. Legal 500)' ),
+							ialaw_sub( 'text', 'opis', 'Status / godina' ),
+							ialaw_sub( 'image', 'logo', 'Logo', array( 'return_format' => 'id', 'preview_size' => 'thumbnail' ) ),
+							ialaw_sub( 'url', 'url', 'URL' ),
+						),
+					)
+				),
+				ialaw_f(
+					$g,
+					'repeater',
+					'preporuke',
+					'Preporuke klijenata',
+					array(
+						'layout'       => 'block',
+						'max'          => 6,
+						'button_label' => 'Dodaj preporuku',
+						'instructions' => 'Preporuke se objavljuju isključivo uz saglasnost klijenta, na jeziku na kojem su napisane. Ako je prazno, blok se ne prikazuje.',
+						'sub_fields'   => array(
+							ialaw_sub( 'textarea', 'tekst', 'Preporuka', array( 'rows' => 3 ) ),
+							ialaw_sub( 'text', 'autor', 'Kompanija / osoba' ),
 						),
 					)
 				),
@@ -392,6 +429,48 @@ add_action( 'acf/init', function () {
 					ialaw_tab( $g, 'Povezani tekstovi' ),
 					ialaw_f( $g, 'relationship', 'povezani_tekstovi', 'Povezane analize i vodiči (do 3)', array( 'post_type' => array( 'post' ), 'return_format' => 'id', 'max' => 3, 'filters' => array( 'search', 'taxonomy' ), 'instructions' => 'Ručno izabrani tekstovi za blok "Povezane analize i vodiči". Ako je prazno, bira se automatski (bez novosti).' ) ),
 
+					ialaw_tab( $g, 'Oblast: koncept' ),
+					ialaw_f( $g, 'message', 'o_info', 'Raspored stranice oblasti', array( 'message' => 'Samo za tip "Oblast". Kada je popunjeno polje "Naša podrška", stranica se prikazuje u novom rasporedu (hero sa koracima, podrška, IA pristup, povezane usluge i vodiči, pitanja, kontakt).' ) ),
+					ialaw_f( $g, 'text', 'o_eyebrow', 'Nadnaslov iznad H1', array( 'instructions' => 'Npr. "Investicije i poslovanje · IA Law Firm".' ) ),
+					ialaw_f( $g, 'text', 'o_koraci_naslov', 'Okvir u hero-u: naslov', array( 'instructions' => 'Npr. "Od ideje do realizacije investicije".' ) ),
+					ialaw_f( $g, 'textarea', 'o_koraci', 'Okvir u hero-u: koraci (jedan po redu)', array( 'rows' => 4 ) ),
+					ialaw_f( $g, 'text', 'o_podrska_naslov', 'Naša podrška: naslov (H2)' ),
+					ialaw_f( $g, 'textarea', 'o_podrska_uvod', 'Naša podrška: uvod', array( 'rows' => 2 ) ),
+					ialaw_f(
+						$g,
+						'repeater',
+						'o_podrska',
+						'Naša podrška: kartice',
+						array(
+							'layout'       => 'block',
+							'button_label' => 'Dodaj karticu',
+							'sub_fields'   => array(
+								ialaw_sub( 'text', 'ime', 'Naslov (H3)' ),
+								ialaw_sub( 'textarea', 'opis', 'Tekst', array( 'rows' => 4 ) ),
+								ialaw_sub( 'text', 'sidro', 'Sidro (npr. osnivanje-drustva)', array( 'instructions' => 'Za link iz menija direktno na ovu karticu: /stranica-oblasti/#sidro.' ) ),
+							),
+						)
+					),
+					ialaw_f( $g, 'text', 'o_pristup_naslov', 'IA pristup: naslov', array( 'instructions' => 'Ako je prazno: "Pravno savjetovanje koje prati poslovnu odluku."' ) ),
+					ialaw_f( $g, 'textarea', 'o_pristup_tekst', 'IA pristup: tekst', array( 'rows' => 3 ) ),
+					ialaw_f( $g, 'text', 'o_dublje_naslov', 'Povezane usluge i vodiči: naslov (H2)' ),
+					ialaw_f( $g, 'textarea', 'o_dublje_uvod', 'Povezane usluge i vodiči: uvod', array( 'rows' => 2 ) ),
+					ialaw_f(
+						$g,
+						'repeater',
+						'o_dublje',
+						'Povezane usluge i vodiči: kartice',
+						array(
+							'layout'       => 'table',
+							'button_label' => 'Dodaj karticu',
+							'instructions' => 'Naziv i planirani URL (SEO struktura). Kartica postaje link čim stranica na tom URL-u bude objavljena.',
+							'sub_fields'   => array(
+								ialaw_sub( 'text', 'naziv', 'Naziv' ),
+								ialaw_sub( 'text', 'url', 'URL putanja (npr. /osnivanje-firme/doo/)' ),
+							),
+						)
+					),
+
 					ialaw_tab( $g, 'Oblast: usluge' ),
 					ialaw_f( $g, 'text', 'oblast_usluge_naslov', 'Naslov pregleda usluga (H2)', array( 'instructions' => 'Samo za tip "Oblast". Ako je prazno: "Usluge u okviru oblasti".' ) ),
 					ialaw_f(
@@ -407,6 +486,7 @@ add_action( 'acf/init', function () {
 								ialaw_sub( 'text', 'naziv', 'Naziv' ),
 								ialaw_sub( 'textarea', 'opis', 'Kratak opis', array( 'rows' => 2 ) ),
 								ialaw_sub( 'post_object', 'stranica', 'Stranica usluge', array( 'post_type' => array( 'usluga' ), 'return_format' => 'id', 'allow_null' => 1 ) ),
+								ialaw_sub( 'text', 'sidro', 'Sidro (za link iz menija)' ),
 							),
 						)
 					),

@@ -15,14 +15,6 @@ $ialaw_map = trim( (string) ialaw_opt( 'mapa_embed' ) );
 			<p><?php echo esc_html( $args['text'] ); ?></p>
 		<?php endif; ?>
 		<?php echo ialaw_form( 'forma_kontakt' ); // phpcs:ignore ?>
-		<?php
-		// Privacy policy link, shown once the page is published (brief 9. 12.).
-		$ialaw_pp = get_page_by_path( 'politika-privatnosti' );
-		$ialaw_pp = $ialaw_pp && function_exists( 'pll_get_post' ) ? ( pll_get_post( $ialaw_pp->ID ) ?: 0 ) : ( $ialaw_pp->ID ?? 0 );
-		if ( $ialaw_pp && 'publish' === get_post_status( $ialaw_pp ) ) :
-			?>
-			<p class="privacy-note"><a href="<?php echo esc_url( get_permalink( $ialaw_pp ) ); ?>"><?php echo esc_html( ialaw__( 'Politika privatnosti' ) ); ?></a></p>
-		<?php endif; ?>
 	</div>
 	<div class="offices">
 		<?php foreach ( ialaw_offices() as $o ) : ?>

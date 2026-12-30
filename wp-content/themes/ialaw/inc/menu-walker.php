@@ -43,7 +43,8 @@ class Ialaw_Menu_Walker extends Walker_Nav_Menu {
 		$title   = esc_html( apply_filters( 'the_title', $item->title, $item->ID ) );
 		$url     = $item->url;
 		$classes = (array) $item->classes;
-		$cur     = in_array( 'current-menu-item', $classes, true ) ? ' aria-current="page"' : '';
+		// Links to a section (#...) are never "the current page"; WordPress marks them because it ignores the hash.
+		$cur     = in_array( 'current-menu-item', $classes, true ) && false === strpos( $url, '#' ) ? ' aria-current="page"' : '';
 		$has_sub = in_array( 'menu-item-has-children', $classes, true );
 
 		if ( 0 === $depth ) {

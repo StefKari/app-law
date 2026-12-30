@@ -91,6 +91,21 @@ $ialaw_offices = ialaw_offices();
 		?>
 	</div>
 </footer>
+<script>
+// Menu links to a section of the current page: close the mobile menu and the open dropdown.
+(function () {
+	var nav = document.querySelector('nav.main'), t = document.getElementById('nav-toggle');
+	if (!nav || !t) { return; }
+	nav.addEventListener('click', function (e) {
+		var a = e.target.closest('a[href*="#"]');
+		if (!a) { return; }
+		t.checked = false;
+		a.blur();
+		nav.classList.add('is-closed');
+		setTimeout(function () { nav.classList.remove('is-closed'); }, 600);
+	});
+}());
+</script>
 <?php wp_footer(); ?>
 </body>
 </html>
